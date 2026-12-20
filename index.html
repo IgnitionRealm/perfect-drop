@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+  <meta name="theme-color" content="#090611">
+  <meta name="description" content="Perfect Drop — a neon stacking arcade game by Ignition Realm.">
+  <title>Perfect Drop | Ignition Realm</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main id="app">
+    <canvas id="gameCanvas" aria-label="Perfect Drop game"></canvas>
+
+    <header id="topHud" class="hud hidden">
+      <button id="hudHome" class="iconButton" aria-label="Home">⌂</button>
+      <div class="hudStat"><small>LEVEL</small><strong id="levelValue">1</strong></div>
+      <div class="hudStat"><small>SCORE</small><strong id="scoreValue">0</strong></div>
+      <div class="hudStat"><small>COINS</small><strong id="coinValue">0</strong></div>
+      <button id="pauseButton" class="iconButton" aria-label="Pause">Ⅱ</button>
+    </header>
+
+    <section id="mainMenu" class="screen">
+      <div class="brand">
+        <div class="brandMark">PD</div>
+        <p class="eyebrow">IGNITION REALM PRESENTS</p>
+        <h1>PERFECT<span>DROP</span></h1>
+        <p class="subtitle">PRECISION IS EVERYTHING</p>
+      </div>
+
+      <div class="menuButtons">
+        <button id="playButton" class="primary">PLAY</button>
+        <div class="buttonRow">
+          <button id="shopButton" class="secondary">SHOP</button>
+          <button id="profileButton" class="secondary">PROFILE</button>
+        </div>
+        <div class="buttonRow">
+          <button id="dailyButton" class="quiet">DAILY REWARD</button>
+          <button id="settingsButton" class="quiet">SETTINGS</button>
+        </div>
+        <p class="muted small">CURRENT LEVEL: <strong id="menuLevel">1</strong></p>
+      </div>
+
+      <div class="menuFooter"><span>NEON CYBER EDITION</span><span>v1.0.0</span></div>
+    </section>
+
+    <section id="pauseScreen" class="screen modal hidden">
+      <div class="panel">
+        <p class="eyebrow">TAKE A BREATHER</p>
+        <h2>PAUSED</h2>
+        <button id="resumeButton" class="primary">RESUME</button>
+        <button id="restartButton" class="secondary">RESTART LEVEL</button>
+        <button id="pauseHomeButton" class="quiet">MAIN MENU</button>
+      </div>
+    </section>
+
+    <section id="resultScreen" class="screen modal hidden">
+      <div class="panel">
+        <p id="resultEyebrow" class="eyebrow">LEVEL CLEARED</p>
+        <h2 id="resultTitle">PERFECT STACK</h2>
+
+        <div class="resultGrid">
+          <div><small>LEVEL</small><strong id="resultLevel">1</strong></div>
+          <div><small>SCORE</small><strong id="resultScore">0</strong></div>
+          <div><small>COINS EARNED</small><strong id="resultCoins">0</strong></div>
+          <div><small>BEST CHAIN</small><strong id="resultChain">0</strong></div>
+        </div>
+
+        <button id="retryButton" class="primary">NEXT LEVEL</button>
+        <button id="resultHomeButton" class="secondary">MAIN MENU</button>
+      </div>
+    </section>
+
+    <section id="shopScreen" class="screen page hidden">
+      <div class="pageHeader">
+        <button class="backButton" data-back>‹</button>
+        <div><p class="eyebrow">PERSONALIZE YOUR ARENA</p><h2>THE SHOP</h2></div>
+        <div class="wallet">◈ <span id="shopCoins">0</span></div>
+      </div>
+
+      <nav id="shopTabs" class="tabs">
+        <button class="active" data-category="blocks">BLOCKS</button>
+        <button data-category="backgrounds">BACKGROUNDS</button>
+        <button data-category="effects">EFFECTS</button>
+        <button data-category="trails">TRAILS</button>
+      </nav>
+
+      <div id="shopItems" class="shopItems"></div>
+    </section>
+
+    <section id="profileScreen" class="screen page hidden">
+      <div class="pageHeader">
+        <button class="backButton" data-back>‹</button>
+        <div><p class="eyebrow">YOUR RECORD</p><h2>PROFILE</h2></div>
+      </div>
+
+      <div class="profileHero">
+        <div class="profileAvatar">PD</div>
+        <div><h3>STACK ARCHITECT</h3><p>IGNITION REALM PLAYER</p></div>
+      </div>
+
+      <div class="statsGrid">
+        <div class="statCard"><small>CURRENT LEVEL</small><strong id="profileCurrentLevel">1</strong></div>
+        <div class="statCard"><small>LEVELS PLAYED</small><strong id="profileLevelsPlayed">0</strong></div>
+        <div class="statCard"><small>LEVELS COMPLETED</small><strong id="profileLevelsCompleted">0</strong></div>
+        <div class="statCard"><small>HIGHEST SCORE</small><strong id="profileBest">0</strong></div>
+        <div class="statCard"><small>TOTAL DROPS</small><strong id="profileDrops">0</strong></div>
+        <div class="statCard"><small>PERFECT DROPS</small><strong id="profilePerfect">0</strong></div>
+        <div class="statCard"><small>BEST PERFECT CHAIN</small><strong id="profileChain">0</strong></div>
+        <div class="statCard"><small>GAMES PLAYED</small><strong id="profileGames">0</strong></div>
+        <div class="statCard"><small>TOTAL COINS EARNED</small><strong id="profileEarned">0</strong></div>
+      </div>
+    </section>
+
+    <section id="dailyScreen" class="screen modal hidden">
+      <div class="panel">
+        <p class="eyebrow">A LITTLE SOMETHING FOR YOU</p>
+        <h2>DAILY REWARD</h2>
+        <div class="dailyCoin">◈</div>
+        <strong class="dailyAmount">+50 COINS</strong>
+        <p id="dailyMessage" class="muted">Your daily reward is ready.</p>
+        <button id="claimDailyButton" class="primary">CLAIM REWARD</button>
+        <button class="quiet" data-back>BACK</button>
+      </div>
+    </section>
+
+    <section id="settingsScreen" class="screen page hidden">
+      <div class="pageHeader">
+        <button class="backButton" data-back>‹</button>
+        <div><p class="eyebrow">MAKE IT YOURS</p><h2>SETTINGS</h2></div>
+      </div>
+
+      <div class="settingsList">
+        <label class="settingRow">Music <input id="musicToggle" type="checkbox" checked></label>
+        <label class="settingRow">Sound effects <input id="soundToggle" type="checkbox" checked></label>
+        <label class="settingRow">Vibration <input id="vibrationToggle" type="checkbox" checked></label>
+      </div>
+
+      <p class="muted small">Settings and progress are saved locally in this browser.</p>
+    </section>
+
+    <div id="toast" role="status" aria-live="polite"></div>
+    <div id="tapHint" class="tapHint hidden">TAP TO DROP</div>
+  </main>
+
+  <script src="config.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
